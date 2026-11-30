@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Snap Ethics and XAT DM Practice</title><link rel="stylesheet" href="main.css"></head><body><div id="root"></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Snap Ethics and XAT DM Practice</title></head><body><div id="root"></div>
 <script>
 (function(){
 var P='snapxat:';
@@ -16,7 +16,16 @@ window.instinctFile=Object.freeze({
 })();
 </script>
 <script>
-Promise.all(['p1.js','p2.js','p3.js'].map(function(u){return fetch(u).then(function(r){return r.text()})})).then(function(a){
- var s=document.createElement('script');s.textContent=a.join('');document.body.appendChild(s);
-});
+(function(){
+var names=['d1.txt','d2.txt','d3.txt','d4.txt','d5.txt'];
+function get(u){return fetch(u).then(function(r){return r.text()})}
+function inflate(b64){var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
+Promise.all([get('c1.txt'),Promise.all(names.map(get))]).then(function(r){
+ return Promise.all([inflate(r[0].trim()),inflate(r[1].map(function(s){return s.trim()}).join(''))]);
+}).then(function(t){
+ var st=document.createElement('style');st.textContent=t[0];document.head.appendChild(st);
+ var s=document.createElement('script');s.textContent=t[1];document.body.appendChild(s);
+}).catch(function(e){document.body.textContent='Failed to load: '+e});
+})();
 </script></body></html>
